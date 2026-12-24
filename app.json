@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Calculadora de Prestaciones en Guatemala",
-    "slug": "calculadora-prestaciones",
+    "slug": "calculadora-de-prestaciones-en-guatemala",
     "scheme": "calculadora-prestaciones",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -33,6 +33,17 @@
           "iosAppId": "ca-app-pub-3940256099942544~1458002511"
         }
       ]
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "7db5f0a1-b976-4d10-9f31-7d28b5e4bcd5"
+      }
+    },
+    "owner": "choryspartans-team"
   }
 }
