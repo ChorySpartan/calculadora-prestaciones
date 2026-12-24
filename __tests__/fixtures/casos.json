@@ -1,0 +1,681 @@
+{
+  "fuente": "docs/CALCULADORA_REVISION.xlsx - hoja Casos",
+  "tolerancia": 0.01,
+  "casos": [
+    {
+      "id": "C01",
+      "descripcion": "Despido injustificado, 3 años y 8 meses, salario fijo",
+      "entrada": {
+        "fechaInicio": "2023-03-01",
+        "fechaFin": "2026-10-31",
+        "tipoTerminacion": "despido_injustificado",
+        "jornada": "diurna",
+        "devengado": [
+          4000.0,
+          4000.0,
+          4000.0,
+          4000.0,
+          4000.0,
+          4000.0
+        ],
+        "salarioOrdinario": 4000.0,
+        "promedioVacaciones": null,
+        "periodosPendientes": 0,
+        "diasAnteriores": 0.0,
+        "diasGozadosEnCurso": 0.0,
+        "horasExtras": 0.0,
+        "forzarIndemnizacion": false,
+        "incluir": {
+          "indemnizacion": true,
+          "bono14": true,
+          "aguinaldo": true,
+          "vacaciones": true,
+          "horasExtras": true
+        }
+      },
+      "esperado": {
+        "aplicaIndemnizacion": "SI",
+        "indemnizacionBase": 14666.67,
+        "indemnizacionBono14": 1222.22,
+        "indemnizacionAguinaldo": 1222.22,
+        "indemnizacionTotal": 17111.11,
+        "bono14": 1347.95,
+        "aguinaldo": 3671.23,
+        "vacacionesTotal": 1333.33,
+        "horasExtras": 0.0,
+        "total": 23463.62,
+        "totalFuenteExterna": null
+      }
+    },
+    {
+      "id": "C02",
+      "descripcion": "Renuncia voluntaria; fin dentro del período de aguinaldo",
+      "entrada": {
+        "fechaInicio": "2025-02-10",
+        "fechaFin": "2026-12-15",
+        "tipoTerminacion": "renuncia_voluntaria",
+        "jornada": "diurna",
+        "devengado": [
+          4000.0,
+          4000.0,
+          4000.0,
+          4000.0,
+          4000.0,
+          4000.0
+        ],
+        "salarioOrdinario": 4000.0,
+        "promedioVacaciones": null,
+        "periodosPendientes": 0,
+        "diasAnteriores": 0.0,
+        "diasGozadosEnCurso": 0.0,
+        "horasExtras": 0.0,
+        "forzarIndemnizacion": false,
+        "incluir": {
+          "indemnizacion": true,
+          "bono14": true,
+          "aguinaldo": true,
+          "vacaciones": true,
+          "horasExtras": true
+        }
+      },
+      "esperado": {
+        "aplicaIndemnizacion": "NO",
+        "indemnizacionBase": 0.0,
+        "indemnizacionBono14": 0.0,
+        "indemnizacionAguinaldo": 0.0,
+        "indemnizacionTotal": 0.0,
+        "bono14": 1841.1,
+        "aguinaldo": 164.38,
+        "vacacionesTotal": 1700.0,
+        "horasExtras": 0.0,
+        "total": 3705.48,
+        "totalFuenteExterna": null
+      }
+    },
+    {
+      "id": "C03",
+      "descripcion": "Despido con causa justa",
+      "entrada": {
+        "fechaInicio": "2024-06-01",
+        "fechaFin": "2026-08-15",
+        "tipoTerminacion": "despido_justificado",
+        "jornada": "diurna",
+        "devengado": [
+          5000.0,
+          5000.0,
+          5000.0,
+          5000.0,
+          5000.0,
+          5000.0
+        ],
+        "salarioOrdinario": 5000.0,
+        "promedioVacaciones": null,
+        "periodosPendientes": 0,
+        "diasAnteriores": 0.0,
+        "diasGozadosEnCurso": 0.0,
+        "horasExtras": 0.0,
+        "forzarIndemnizacion": false,
+        "incluir": {
+          "indemnizacion": true,
+          "bono14": true,
+          "aguinaldo": true,
+          "vacaciones": true,
+          "horasExtras": true
+        }
+      },
+      "esperado": {
+        "aplicaIndemnizacion": "NO",
+        "indemnizacionBase": 0.0,
+        "indemnizacionBono14": 0.0,
+        "indemnizacionAguinaldo": 0.0,
+        "indemnizacionTotal": 0.0,
+        "bono14": 630.14,
+        "aguinaldo": 3534.25,
+        "vacacionesTotal": 520.83,
+        "horasExtras": 0.0,
+        "total": 4685.22,
+        "totalFuenteExterna": null
+      }
+    },
+    {
+      "id": "C04",
+      "descripcion": "Despido indirecto, más de 5 años",
+      "entrada": {
+        "fechaInicio": "2021-09-01",
+        "fechaFin": "2026-11-30",
+        "tipoTerminacion": "despido_indirecto",
+        "jornada": "diurna",
+        "devengado": [
+          6000.0,
+          6000.0,
+          6000.0,
+          6000.0,
+          6000.0,
+          6000.0
+        ],
+        "salarioOrdinario": 6000.0,
+        "promedioVacaciones": null,
+        "periodosPendientes": 0,
+        "diasAnteriores": 0.0,
+        "diasGozadosEnCurso": 0.0,
+        "horasExtras": 0.0,
+        "forzarIndemnizacion": false,
+        "incluir": {
+          "indemnizacion": true,
+          "bono14": true,
+          "aguinaldo": true,
+          "vacaciones": true,
+          "horasExtras": true
+        }
+      },
+      "esperado": {
+        "aplicaIndemnizacion": "SI",
+        "indemnizacionBase": 31500.0,
+        "indemnizacionBono14": 2625.0,
+        "indemnizacionAguinaldo": 2625.0,
+        "indemnizacionTotal": 36750.0,
+        "bono14": 2515.07,
+        "aguinaldo": 6000.0,
+        "vacacionesTotal": 750.0,
+        "horasExtras": 0.0,
+        "total": 46015.07,
+        "totalFuenteExterna": null
+      }
+    },
+    {
+      "id": "C05",
+      "descripcion": "Mutuo consentimiento sin pacto, 1 año exacto",
+      "entrada": {
+        "fechaInicio": "2025-07-01",
+        "fechaFin": "2026-06-30",
+        "tipoTerminacion": "mutuo_consentimiento",
+        "jornada": "diurna",
+        "devengado": [
+          4500.0,
+          4500.0,
+          4500.0,
+          4500.0,
+          4500.0,
+          4500.0
+        ],
+        "salarioOrdinario": 4500.0,
+        "promedioVacaciones": null,
+        "periodosPendientes": 0,
+        "diasAnteriores": 0.0,
+        "diasGozadosEnCurso": 0.0,
+        "horasExtras": 0.0,
+        "forzarIndemnizacion": false,
+        "incluir": {
+          "indemnizacion": true,
+          "bono14": true,
+          "aguinaldo": true,
+          "vacaciones": true,
+          "horasExtras": true
+        }
+      },
+      "esperado": {
+        "aplicaIndemnizacion": "NO",
+        "indemnizacionBase": 0.0,
+        "indemnizacionBono14": 0.0,
+        "indemnizacionAguinaldo": 0.0,
+        "indemnizacionTotal": 0.0,
+        "bono14": 4500.0,
+        "aguinaldo": 2613.7,
+        "vacacionesTotal": 0.0,
+        "horasExtras": 0.0,
+        "total": 7113.7,
+        "totalFuenteExterna": null
+      }
+    },
+    {
+      "id": "C06",
+      "descripcion": "Injustificado dentro del período de prueba (menos de 60 días)",
+      "entrada": {
+        "fechaInicio": "2026-10-01",
+        "fechaFin": "2026-11-15",
+        "tipoTerminacion": "despido_injustificado",
+        "jornada": "diurna",
+        "devengado": [
+          3500.0,
+          3500.0,
+          3500.0,
+          3500.0,
+          3500.0,
+          3500.0
+        ],
+        "salarioOrdinario": 3500.0,
+        "promedioVacaciones": null,
+        "periodosPendientes": 0,
+        "diasAnteriores": 0.0,
+        "diasGozadosEnCurso": 0.0,
+        "horasExtras": 0.0,
+        "forzarIndemnizacion": false,
+        "incluir": {
+          "indemnizacion": true,
+          "bono14": true,
+          "aguinaldo": true,
+          "vacaciones": true,
+          "horasExtras": true
+        }
+      },
+      "esperado": {
+        "aplicaIndemnizacion": "NO",
+        "indemnizacionBase": 0.0,
+        "indemnizacionBono14": 0.0,
+        "indemnizacionAguinaldo": 0.0,
+        "indemnizacionTotal": 0.0,
+        "bono14": 441.1,
+        "aguinaldo": 441.1,
+        "vacacionesTotal": 218.75,
+        "horasExtras": 0.0,
+        "total": 1100.95,
+        "totalFuenteExterna": null
+      }
+    },
+    {
+      "id": "C07",
+      "descripcion": "Salario con aumento en los últimos meses",
+      "entrada": {
+        "fechaInicio": "2022-05-16",
+        "fechaFin": "2026-09-30",
+        "tipoTerminacion": "despido_injustificado",
+        "jornada": "diurna",
+        "devengado": [
+          3500.0,
+          3500.0,
+          3500.0,
+          4000.0,
+          4000.0,
+          4000.0
+        ],
+        "salarioOrdinario": 4000.0,
+        "promedioVacaciones": null,
+        "periodosPendientes": 0,
+        "diasAnteriores": 0.0,
+        "diasGozadosEnCurso": 0.0,
+        "horasExtras": 0.0,
+        "forzarIndemnizacion": false,
+        "incluir": {
+          "indemnizacion": true,
+          "bono14": true,
+          "aguinaldo": true,
+          "vacaciones": true,
+          "horasExtras": true
+        }
+      },
+      "esperado": {
+        "aplicaIndemnizacion": "SI",
+        "indemnizacionBase": 16404.11,
+        "indemnizacionBono14": 1458.14,
+        "indemnizacionAguinaldo": 1458.15,
+        "indemnizacionTotal": 19320.4,
+        "bono14": 1008.22,
+        "aguinaldo": 3331.51,
+        "vacacionesTotal": 703.13,
+        "horasExtras": 0.0,
+        "total": 24363.26,
+        "totalFuenteExterna": null
+      }
+    },
+    {
+      "id": "C08",
+      "descripcion": "Frontera del bono 14: fin el 30 de junio",
+      "entrada": {
+        "fechaInicio": "2022-01-10",
+        "fechaFin": "2026-06-30",
+        "tipoTerminacion": "despido_injustificado",
+        "jornada": "diurna",
+        "devengado": [
+          4200.0,
+          4200.0,
+          4200.0,
+          4200.0,
+          4200.0,
+          4200.0
+        ],
+        "salarioOrdinario": 4200.0,
+        "promedioVacaciones": null,
+        "periodosPendientes": 0,
+        "diasAnteriores": 0.0,
+        "diasGozadosEnCurso": 0.0,
+        "horasExtras": 0.0,
+        "forzarIndemnizacion": false,
+        "incluir": {
+          "indemnizacion": true,
+          "bono14": true,
+          "aguinaldo": true,
+          "vacaciones": true,
+          "horasExtras": true
+        }
+      },
+      "esperado": {
+        "aplicaIndemnizacion": "SI",
+        "indemnizacionBase": 18791.64,
+        "indemnizacionBono14": 1565.97,
+        "indemnizacionAguinaldo": 1565.97,
+        "indemnizacionTotal": 21923.58,
+        "bono14": 4200.0,
+        "aguinaldo": 2439.45,
+        "vacacionesTotal": 997.5,
+        "horasExtras": 0.0,
+        "total": 29560.53,
+        "totalFuenteExterna": null
+      }
+    },
+    {
+      "id": "C09",
+      "descripcion": "Frontera del aguinaldo: fin el 1 de diciembre",
+      "entrada": {
+        "fechaInicio": "2024-02-01",
+        "fechaFin": "2026-12-01",
+        "tipoTerminacion": "despido_injustificado",
+        "jornada": "diurna",
+        "devengado": [
+          4200.0,
+          4200.0,
+          4200.0,
+          4200.0,
+          4200.0,
+          4200.0
+        ],
+        "salarioOrdinario": 4200.0,
+        "promedioVacaciones": null,
+        "periodosPendientes": 0,
+        "diasAnteriores": 0.0,
+        "diasGozadosEnCurso": 0.0,
+        "horasExtras": 0.0,
+        "forzarIndemnizacion": false,
+        "incluir": {
+          "indemnizacion": true,
+          "bono14": true,
+          "aguinaldo": true,
+          "vacaciones": true,
+          "horasExtras": true
+        }
+      },
+      "esperado": {
+        "aplicaIndemnizacion": "SI",
+        "indemnizacionBase": 11911.51,
+        "indemnizacionBono14": 992.63,
+        "indemnizacionAguinaldo": 992.62,
+        "indemnizacionTotal": 13896.76,
+        "bono14": 1772.05,
+        "aguinaldo": 11.51,
+        "vacacionesTotal": 1755.83,
+        "horasExtras": 0.0,
+        "total": 17436.15,
+        "totalFuenteExterna": null
+      }
+    },
+    {
+      "id": "C10",
+      "descripcion": "2 períodos + 7 días de vacaciones pendientes y 12 horas extras nocturnas",
+      "entrada": {
+        "fechaInicio": "2020-04-01",
+        "fechaFin": "2026-11-20",
+        "tipoTerminacion": "despido_injustificado",
+        "jornada": "nocturna",
+        "devengado": [
+          4000.0,
+          4000.0,
+          4000.0,
+          4000.0,
+          4000.0,
+          4000.0
+        ],
+        "salarioOrdinario": 4000.0,
+        "promedioVacaciones": null,
+        "periodosPendientes": 2,
+        "diasAnteriores": 7.0,
+        "diasGozadosEnCurso": 0.0,
+        "horasExtras": 12.0,
+        "forzarIndemnizacion": false,
+        "incluir": {
+          "indemnizacion": true,
+          "bono14": true,
+          "aguinaldo": true,
+          "vacaciones": true,
+          "horasExtras": true
+        }
+      },
+      "esperado": {
+        "aplicaIndemnizacion": "SI",
+        "indemnizacionBase": 26552.51,
+        "indemnizacionBono14": 2212.71,
+        "indemnizacionAguinaldo": 2212.71,
+        "indemnizacionTotal": 30977.93,
+        "bono14": 1567.12,
+        "aguinaldo": 3890.41,
+        "vacacionesTotal": 6211.11,
+        "horasExtras": 400.0,
+        "total": 43046.57,
+        "totalFuenteExterna": null
+      }
+    },
+    {
+      "id": "C11",
+      "descripcion": "Ingreso después del 1 de julio: bono 14 desde el ingreso",
+      "entrada": {
+        "fechaInicio": "2026-07-15",
+        "fechaFin": "2026-09-15",
+        "tipoTerminacion": "despido_justificado",
+        "jornada": "diurna",
+        "devengado": [
+          3000.0,
+          3000.0,
+          3000.0,
+          3000.0,
+          3000.0,
+          3000.0
+        ],
+        "salarioOrdinario": 3000.0,
+        "promedioVacaciones": null,
+        "periodosPendientes": 0,
+        "diasAnteriores": 0.0,
+        "diasGozadosEnCurso": 0.0,
+        "horasExtras": 0.0,
+        "forzarIndemnizacion": false,
+        "incluir": {
+          "indemnizacion": true,
+          "bono14": true,
+          "aguinaldo": true,
+          "vacaciones": true,
+          "horasExtras": true
+        }
+      },
+      "esperado": {
+        "aplicaIndemnizacion": "NO",
+        "indemnizacionBase": 0.0,
+        "indemnizacionBono14": 0.0,
+        "indemnizacionAguinaldo": 0.0,
+        "indemnizacionTotal": 0.0,
+        "bono14": 517.81,
+        "aguinaldo": 517.81,
+        "vacacionesTotal": 254.17,
+        "horasExtras": 0.0,
+        "total": 1289.79,
+        "totalFuenteExterna": null
+      }
+    },
+    {
+      "id": "C12",
+      "descripcion": "Causas externas (cierre de la empresa), jornada mixta",
+      "entrada": {
+        "fechaInicio": "2023-01-02",
+        "fechaFin": "2026-10-15",
+        "tipoTerminacion": "causas_externas",
+        "jornada": "mixta",
+        "devengado": [
+          4800.0,
+          4800.0,
+          4800.0,
+          4800.0,
+          4800.0,
+          4800.0
+        ],
+        "salarioOrdinario": 4800.0,
+        "promedioVacaciones": null,
+        "periodosPendientes": 0,
+        "diasAnteriores": 0.0,
+        "diasGozadosEnCurso": 0.0,
+        "horasExtras": 5.0,
+        "forzarIndemnizacion": false,
+        "incluir": {
+          "indemnizacion": true,
+          "bono14": true,
+          "aguinaldo": true,
+          "vacaciones": true,
+          "horasExtras": true
+        }
+      },
+      "esperado": {
+        "aplicaIndemnizacion": "NO",
+        "indemnizacionBase": 0.0,
+        "indemnizacionBono14": 0.0,
+        "indemnizacionAguinaldo": 0.0,
+        "indemnizacionTotal": 0.0,
+        "bono14": 1407.12,
+        "aguinaldo": 4195.07,
+        "vacacionesTotal": 1893.33,
+        "horasExtras": 171.43,
+        "total": 7666.95,
+        "totalFuenteExterna": null
+      }
+    },
+    {
+      "id": "C13",
+      "descripcion": "Con comisiones: sueldo 4,000 + comisiones 1,000",
+      "entrada": {
+        "fechaInicio": "2023-03-01",
+        "fechaFin": "2026-10-31",
+        "tipoTerminacion": "despido_injustificado",
+        "jornada": "diurna",
+        "devengado": [
+          5000.0,
+          5000.0,
+          5000.0,
+          5000.0,
+          5000.0,
+          5000.0
+        ],
+        "salarioOrdinario": 5000.0,
+        "promedioVacaciones": 5000.0,
+        "periodosPendientes": 0,
+        "diasAnteriores": 0.0,
+        "diasGozadosEnCurso": 0.0,
+        "horasExtras": 0.0,
+        "forzarIndemnizacion": false,
+        "incluir": {
+          "indemnizacion": true,
+          "bono14": true,
+          "aguinaldo": true,
+          "vacaciones": true,
+          "horasExtras": true
+        }
+      },
+      "esperado": {
+        "aplicaIndemnizacion": "SI",
+        "indemnizacionBase": 18333.33,
+        "indemnizacionBono14": 1527.78,
+        "indemnizacionAguinaldo": 1527.78,
+        "indemnizacionTotal": 21388.89,
+        "bono14": 1684.93,
+        "aguinaldo": 4589.04,
+        "vacacionesTotal": 1666.67,
+        "horasExtras": 0.0,
+        "total": 29329.53,
+        "totalFuenteExterna": null
+      }
+    },
+    {
+      "id": "C14",
+      "descripcion": "Con horas extras habituales (300 al mes)",
+      "entrada": {
+        "fechaInicio": "2023-03-01",
+        "fechaFin": "2026-10-31",
+        "tipoTerminacion": "despido_injustificado",
+        "jornada": "diurna",
+        "devengado": [
+          4300.0,
+          4300.0,
+          4300.0,
+          4300.0,
+          4300.0,
+          4300.0
+        ],
+        "salarioOrdinario": 4000.0,
+        "promedioVacaciones": 4300.0,
+        "periodosPendientes": 0,
+        "diasAnteriores": 0.0,
+        "diasGozadosEnCurso": 0.0,
+        "horasExtras": 0.0,
+        "forzarIndemnizacion": false,
+        "incluir": {
+          "indemnizacion": true,
+          "bono14": true,
+          "aguinaldo": true,
+          "vacaciones": true,
+          "horasExtras": true
+        }
+      },
+      "esperado": {
+        "aplicaIndemnizacion": "SI",
+        "indemnizacionBase": 15766.67,
+        "indemnizacionBono14": 1222.22,
+        "indemnizacionAguinaldo": 1222.22,
+        "indemnizacionTotal": 18211.11,
+        "bono14": 1347.95,
+        "aguinaldo": 3671.23,
+        "vacacionesTotal": 1433.33,
+        "horasExtras": 0.0,
+        "total": 24663.62,
+        "totalFuenteExterna": null
+      }
+    },
+    {
+      "id": "C15",
+      "descripcion": "Vacaciones gozadas parcialmente, jornada mixta",
+      "entrada": {
+        "fechaInicio": "2024-08-20",
+        "fechaFin": "2026-11-10",
+        "tipoTerminacion": "despido_injustificado",
+        "jornada": "mixta",
+        "devengado": [
+          4500.0,
+          4500.0,
+          4500.0,
+          4500.0,
+          4500.0,
+          4500.0
+        ],
+        "salarioOrdinario": 4500.0,
+        "promedioVacaciones": null,
+        "periodosPendientes": 0,
+        "diasAnteriores": 3.0,
+        "diasGozadosEnCurso": 6.0,
+        "horasExtras": 8.0,
+        "forzarIndemnizacion": false,
+        "incluir": {
+          "indemnizacion": true,
+          "bono14": true,
+          "aguinaldo": true,
+          "vacaciones": true,
+          "horasExtras": true
+        }
+      },
+      "esperado": {
+        "aplicaIndemnizacion": "SI",
+        "indemnizacionBase": 10021.23,
+        "indemnizacionBono14": 835.1,
+        "indemnizacionAguinaldo": 835.11,
+        "indemnizacionTotal": 11691.44,
+        "bono14": 1639.73,
+        "aguinaldo": 4253.42,
+        "vacacionesTotal": 450.0,
+        "horasExtras": 257.14,
+        "total": 18291.73,
+        "totalFuenteExterna": null
+      }
+    }
+  ]
+}
