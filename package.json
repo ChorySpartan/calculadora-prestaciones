@@ -5,8 +5,8 @@
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "web": "expo start --web",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -19,18 +19,22 @@
     "expo-router": "~58.1.2",
     "expo-status-bar": "~58.0.6",
     "react": "19.3.0",
+    "react-dom": "19.3.0",
     "react-native": "0.88.2",
+    "react-native-gesture-handler": "~3.3.0",
     "react-native-google-mobile-ads": "^17.6.1",
+    "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.11.1",
-    "react-native-screens": "~4.31.0"
+    "react-native-screens": "~4.31.0",
+    "react-native-worklets": "0.13.3"
   },
   "devDependencies": {
     "@react-native/jest-preset": "^0.88.0-rc.3",
-    "@types/jest": "^29.5.14",
+    "@types/jest": "~30.0.0",
     "@types/react": "~19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.4",
-    "jest": "^29.7.0",
+    "jest": "~30.5.2",
     "jest-expo": "~58.0.1",
     "prettier": "^3.8.3",
     "typescript": "~6.0.3"
