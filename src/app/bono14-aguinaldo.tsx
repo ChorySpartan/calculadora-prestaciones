@@ -1,12 +1,10 @@
 import { router } from "expo-router";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   KeyboardAvoidingView,
-  Modal,
   Platform,
   Pressable,
   ScrollView,
-  type ScrollViewInstance,
   StyleSheet,
   Text,
   View,
@@ -18,10 +16,10 @@ import {
   Aviso,
   BotonAyuda,
   BotonCompartir,
-  BotonPrincipal,
   CampoFecha,
   CampoMoneda,
   FilaSelector,
+  ModalUltimosSalarios,
 } from "@/components";
 import { TEXTOS_BONO14_AGUINALDO } from "@/content/bono14Aguinaldo";
 import {
@@ -90,7 +88,6 @@ export default function Bono14AguinaldoScreen() {
   ]);
   const [salariosTocado, setSalariosTocado] = useState(false);
   const [modalSalarios, setModalSalarios] = useState(false);
-  const scrollSalariosRef = useRef<ScrollViewInstance>(null);
 
   const rangoInvalido =
     fechaInicio !== null && fechaCorte !== null && fechaCorte < fechaInicio;
@@ -160,17 +157,6 @@ export default function Bono14AguinaldoScreen() {
       setSalariosTocado(true);
     }
     setModalSalarios(false);
-  };
-
-  const enfocarSalario = (indice: number) => {
-    if (indice >= 4) {
-      scrollSalariosRef.current?.scrollToEnd({ animated: true });
-      return;
-    }
-    scrollSalariosRef.current?.scrollTo({
-      y: Math.max(0, indice * 92 - espaciado.lg),
-      animated: true,
-    });
   };
 
   const volverAlMenu = () => {
@@ -313,67 +299,19 @@ export default function Bono14AguinaldoScreen() {
 
       <BannerAd testID="banner-bono14-aguinaldo" />
 
-      <Modal
+      <ModalUltimosSalarios
         visible={modalSalarios}
-        transparent
-        animationType="fade"
-        onRequestClose={cerrarModalSalarios}
-      >
-        <View style={estilos.fondoModal}>
-          <KeyboardAvoidingView
-            style={estilos.contenedorTeclado}
-            behavior={Platform.OS === "ios" ? "padding" : "height"}
-          >
-            <View style={estilos.tarjetaModal}>
-              <View style={estilos.encabezadoModal}>
-                <Text style={estilos.tituloModal}>
-                  {TEXTOS_BONO14_AGUINALDO.salariosTitulo}
-                </Text>
-                <Pressable
-                  onPress={cerrarModalSalarios}
-                  accessibilityRole="button"
-                  accessibilityLabel="Cerrar últimos 6 salarios"
-                  style={estilos.botonCerrarModal}
-                >
-                  <Text style={estilos.textoCerrarModal} accessible={false}>
-                    ✕
-                  </Text>
-                </Pressable>
-              </View>
-              <Text style={estilos.ayudaModal}>
-                {TEXTOS_BONO14_AGUINALDO.salariosAyuda}
-              </Text>
-              <ScrollView
-                ref={scrollSalariosRef}
-                keyboardShouldPersistTaps="handled"
-                keyboardDismissMode="on-drag"
-                showsVerticalScrollIndicator={false}
-                contentContainerStyle={estilos.contenidoScrollModal}
-                style={estilos.scrollModal}
-              >
-                {devengado.map((valor, indice) => (
-                  <CampoMoneda
-                    key={indice}
-                    etiqueta={`Salario ${indice + 1}`}
-                    valor={valor}
-                    onChangeText={(texto) => actualizarSalario(indice, texto)}
-                    onFocus={() => enfocarSalario(indice)}
-                    marcador="Q. 0.00"
-                    testID={`salario-${indice + 1}`}
-                  />
-                ))}
-              </ScrollView>
-              <BotonPrincipal
-                titulo="Listo"
-                onPress={() => {
-                  setSalariosTocado(true);
-                  setModalSalarios(false);
-                }}
-              />
-            </View>
-          </KeyboardAvoidingView>
-        </View>
-      </Modal>
+        valores={devengado}
+        titulo={TEXTOS_BONO14_AGUINALDO.salariosTitulo}
+        ayuda={TEXTOS_BONO14_AGUINALDO.salariosAyuda}
+        onChangeValor={actualizarSalario}
+        onCerrar={cerrarModalSalarios}
+        onListo={() => {
+          setSalariosTocado(true);
+          setModalSalarios(false);
+        }}
+        testID="modal-salarios-bono14-aguinaldo"
+      />
     </SafeAreaView>
   );
 }
@@ -492,57 +430,5 @@ const estilos = StyleSheet.create({
   },
   avisoOrientativo: {
     marginTop: espaciado.md,
-  },
-  fondoModal: {
-    flex: 1,
-    justifyContent: "center",
-    padding: espaciado.lg,
-    backgroundColor: "rgba(20, 32, 43, 0.45)",
-  },
-  tarjetaModal: {
-    maxHeight: "88%",
-    borderRadius: radios.tarjeta,
-    borderWidth: bordes.fino,
-    borderColor: colores.borde,
-    backgroundColor: colores.tarjeta,
-    padding: espaciado.lg,
-  },
-  encabezadoModal: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  tituloModal: {
-    flex: 1,
-    marginRight: espaciado.sm,
-    fontSize: tamanosTexto.tituloSeccion,
-    fontWeight: pesosTexto.negrita,
-    color: colores.texto,
-  },
-  botonCerrarModal: {
-    minHeight: 48,
-    minWidth: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: radios.campo,
-    backgroundColor: colores.fondo,
-  },
-  textoCerrarModal: {
-    fontSize: 18,
-    fontWeight: pesosTexto.seminegrita,
-    color: colores.texto,
-  },
-  ayudaModal: {
-    marginTop: espaciado.xs,
-    marginBottom: espaciado.md,
-    fontSize: tamanosTexto.auxiliar,
-    lineHeight: 17,
-    color: colores.textoSuave,
-  },
-  scrollModal: {
-    marginBottom: espaciado.sm,
-  },
-  contenidoScrollModal: {
-    paddingBottom: 96,
   },
 });

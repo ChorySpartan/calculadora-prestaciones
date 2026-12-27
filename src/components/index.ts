@@ -9,6 +9,7 @@ export * from "./CampoTexto";
 export * from "./CasillaVerificacion";
 export * from "./FilaResultado";
 export * from "./FilaSelector";
+export * from "./ModalUltimosSalarios";
 export * from "./PantallaEnConstruccion";
 export * from "./PantallaInicio";
 export * from "./SelectorModal";

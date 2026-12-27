@@ -1,12 +1,10 @@
 import { router } from "expo-router";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   KeyboardAvoidingView,
-  Modal,
   Platform,
   Pressable,
   ScrollView,
-  type ScrollViewInstance,
   StyleSheet,
   Text,
   View,
@@ -23,6 +21,7 @@ import {
   CampoNumero,
   CasillaVerificacion,
   FilaSelector,
+  ModalUltimosSalarios,
   SelectorModal,
 } from "@/components";
 import { PARAMETROS } from "@/config/parametros";
@@ -111,18 +110,6 @@ export default function PrestacionesScreen() {
   const [modalJornada, setModalJornada] = useState(false);
   const [modalSalarios, setModalSalarios] = useState(false);
   const [modalPeriodos, setModalPeriodos] = useState(false);
-  const scrollSalariosRef = useRef<ScrollViewInstance>(null);
-
-  const enfocarSalario = (indice: number) => {
-    if (indice >= 4) {
-      scrollSalariosRef.current?.scrollToEnd({ animated: true });
-      return;
-    }
-    scrollSalariosRef.current?.scrollTo({
-      y: Math.max(0, indice * 92 - espaciado.lg),
-      animated: true,
-    });
-  };
 
   const tiempo = useMemo(() => {
     if (!fechaInicio || !fechaFin) {
@@ -668,67 +655,19 @@ export default function PrestacionesScreen() {
         onCerrar={() => setModalPeriodos(false)}
       />
 
-      <Modal
+      <ModalUltimosSalarios
         visible={modalSalarios}
-        transparent
-        animationType="fade"
-        onRequestClose={cerrarModalSalarios}
-      >
-        <View style={estilos.fondoModal}>
-          <KeyboardAvoidingView
-            style={estilos.contenedorTeclado}
-            behavior={Platform.OS === "ios" ? "padding" : "height"}
-          >
-            <View style={estilos.tarjetaModal}>
-              <View style={estilos.encabezadoModal}>
-                <Text style={estilos.tituloModal}>
-                  {TEXTOS_PRESTACIONES.salariosTitulo}
-                </Text>
-                <Pressable
-                  onPress={cerrarModalSalarios}
-                  accessibilityRole="button"
-                  accessibilityLabel="Cerrar últimos 6 salarios"
-                  style={estilos.botonCerrarModal}
-                >
-                  <Text style={estilos.textoCerrarModal} accessible={false}>
-                    ✕
-                  </Text>
-                </Pressable>
-              </View>
-              <Text style={estilos.ayudaModal}>
-                {TEXTOS_PRESTACIONES.salariosAyuda}
-              </Text>
-              <ScrollView
-                ref={scrollSalariosRef}
-                keyboardShouldPersistTaps="handled"
-                keyboardDismissMode="on-drag"
-                showsVerticalScrollIndicator={false}
-                contentContainerStyle={estilos.contenidoScrollModal}
-                style={estilos.scrollModal}
-              >
-                {devengado.map((valor, indice) => (
-                  <CampoMoneda
-                    key={indice}
-                    etiqueta={`Salario ${indice + 1}`}
-                    valor={valor}
-                    onChangeText={(texto) => actualizarSalario(indice, texto)}
-                    onFocus={() => enfocarSalario(indice)}
-                    marcador="Q. 0.00"
-                    testID={`salario-${indice + 1}`}
-                  />
-                ))}
-              </ScrollView>
-              <BotonPrincipal
-                titulo="Listo"
-                onPress={() => {
-                  setSalariosTocado(true);
-                  setModalSalarios(false);
-                }}
-              />
-            </View>
-          </KeyboardAvoidingView>
-        </View>
-      </Modal>
+        valores={devengado}
+        titulo={TEXTOS_PRESTACIONES.salariosTitulo}
+        ayuda={TEXTOS_PRESTACIONES.salariosAyuda}
+        onChangeValor={actualizarSalario}
+        onCerrar={cerrarModalSalarios}
+        onListo={() => {
+          setSalariosTocado(true);
+          setModalSalarios(false);
+        }}
+        testID="modal-salarios-prestaciones"
+      />
     </SafeAreaView>
   );
 }
@@ -870,57 +809,5 @@ const estilos = StyleSheet.create({
   },
   avisoVacaciones: {
     marginBottom: espaciado.md,
-  },
-  fondoModal: {
-    flex: 1,
-    justifyContent: "center",
-    padding: espaciado.lg,
-    backgroundColor: "rgba(20, 32, 43, 0.45)",
-  },
-  tarjetaModal: {
-    maxHeight: "88%",
-    borderRadius: radios.tarjeta,
-    borderWidth: bordes.fino,
-    borderColor: colores.borde,
-    backgroundColor: colores.tarjeta,
-    padding: espaciado.lg,
-  },
-  encabezadoModal: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  tituloModal: {
-    flex: 1,
-    marginRight: espaciado.sm,
-    fontSize: tamanosTexto.tituloSeccion,
-    fontWeight: pesosTexto.negrita,
-    color: colores.texto,
-  },
-  botonCerrarModal: {
-    minHeight: 48,
-    minWidth: 48,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: radios.campo,
-    backgroundColor: colores.fondo,
-  },
-  textoCerrarModal: {
-    fontSize: 18,
-    fontWeight: pesosTexto.seminegrita,
-    color: colores.texto,
-  },
-  ayudaModal: {
-    marginTop: espaciado.xs,
-    marginBottom: espaciado.md,
-    fontSize: tamanosTexto.auxiliar,
-    lineHeight: 17,
-    color: colores.textoSuave,
-  },
-  scrollModal: {
-    marginBottom: espaciado.sm,
-  },
-  contenidoScrollModal: {
-    paddingBottom: 96,
   },
 });
