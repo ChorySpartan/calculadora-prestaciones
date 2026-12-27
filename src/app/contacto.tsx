@@ -112,8 +112,6 @@ export default function ContactoScreen() {
           {TEXTOS_CONTACTO.titulo}
         </Text>
 
-        <Text style={estilos.introduccion}>{TEXTOS_CONTACTO.introduccion}</Text>
-
         <View style={estilos.tarjeta}>
           <CampoTexto
             etiqueta={TEXTOS_CONTACTO.nombre}
@@ -155,8 +153,6 @@ export default function ContactoScreen() {
             }}
             testID="contacto-enviar"
           />
-
-          <Text style={estilos.nota}>{TEXTOS_CONTACTO.nota}</Text>
 
           {estadoEnvio ? (
             <Aviso

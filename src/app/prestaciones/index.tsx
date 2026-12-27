@@ -1,9 +1,12 @@
 import { router } from "expo-router";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
+  KeyboardAvoidingView,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
+  type ScrollViewInstance,
   StyleSheet,
   Text,
   View,
@@ -108,6 +111,18 @@ export default function PrestacionesScreen() {
   const [modalJornada, setModalJornada] = useState(false);
   const [modalSalarios, setModalSalarios] = useState(false);
   const [modalPeriodos, setModalPeriodos] = useState(false);
+  const scrollSalariosRef = useRef<ScrollViewInstance>(null);
+
+  const enfocarSalario = (indice: number) => {
+    if (indice >= 4) {
+      scrollSalariosRef.current?.scrollToEnd({ animated: true });
+      return;
+    }
+    scrollSalariosRef.current?.scrollTo({
+      y: Math.max(0, indice * 92 - espaciado.lg),
+      animated: true,
+    });
+  };
 
   const tiempo = useMemo(() => {
     if (!fechaInicio || !fechaFin) {
@@ -351,11 +366,15 @@ export default function PrestacionesScreen() {
 
   return (
     <SafeAreaView style={estilos.pantalla} edges={["top", "bottom"]}>
-      <ScrollView
-        contentContainerStyle={estilos.contenido}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
+      <KeyboardAvoidingView
+        style={estilos.contenedorTeclado}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
+        <ScrollView
+          contentContainerStyle={estilos.contenido}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
         <View style={estilos.filaSuperior}>
           <Pressable
             onPress={volverAlMenu}
@@ -430,7 +449,6 @@ export default function PrestacionesScreen() {
           valor={salarioOrdinario}
           onChangeText={setSalarioOrdinario}
           onBlur={() => setSalarioTocado(true)}
-          ayuda={TEXTOS_PRESTACIONES.salarioOrdinarioAyuda}
           error={errorSalario}
           testID="salario-ordinario"
         />
@@ -438,9 +456,6 @@ export default function PrestacionesScreen() {
         <View style={estilos.tarjeta}>
           <Text style={estilos.tituloSeccion}>
             {TEXTOS_PRESTACIONES.conceptosTitulo}
-          </Text>
-          <Text style={estilos.ayuda}>
-            {TEXTOS_PRESTACIONES.conceptosAyuda}
           </Text>
 
           <CasillaVerificacion
@@ -499,9 +514,6 @@ export default function PrestacionesScreen() {
             <Text style={estilos.etiquetaBloque}>
               {TEXTOS_PRESTACIONES.periodosPendientes}
             </Text>
-            <Text style={estilos.ayudaBloque}>
-              {TEXTOS_PRESTACIONES.periodosPendientesAyuda}
-            </Text>
             <Pressable
               onPress={() => setModalPeriodos(true)}
               disabled={!incluir.vacaciones}
@@ -536,7 +548,6 @@ export default function PrestacionesScreen() {
               etiqueta={TEXTOS_PRESTACIONES.diasAnteriores}
               valor={diasAnteriores}
               onChangeText={setDiasAnteriores}
-              ayuda={TEXTOS_PRESTACIONES.diasPendientesAyuda}
               error={errorDiasAnteriores}
               deshabilitado={!incluir.vacaciones}
               testID="dias-anteriores"
@@ -573,7 +584,6 @@ export default function PrestacionesScreen() {
               etiqueta={TEXTOS_PRESTACIONES.promedioVacaciones}
               valor={promedioVacaciones}
               onChangeText={setPromedioVacaciones}
-              ayuda={TEXTOS_PRESTACIONES.promedioVacacionesAyuda}
               error={errorPromedio}
               deshabilitado={!incluir.vacaciones}
               testID="promedio-vacaciones"
@@ -610,7 +620,8 @@ export default function PrestacionesScreen() {
           deshabilitado={!formularioValido}
           testID="calcular-prestaciones"
         />
-      </ScrollView>
+        </ScrollView>
+      </KeyboardAvoidingView>
 
       <BannerAd testID="banner-prestaciones" />
 
@@ -648,7 +659,6 @@ export default function PrestacionesScreen() {
       <SelectorModal
         visible={modalPeriodos}
         titulo={TEXTOS_PRESTACIONES.periodosPendientes}
-        descripcion={TEXTOS_PRESTACIONES.periodosPendientesAyuda}
         opciones={opcionesPeriodos}
         seleccionado={String(periodosPendientes)}
         onSeleccionar={(valor) => {
@@ -665,49 +675,58 @@ export default function PrestacionesScreen() {
         onRequestClose={cerrarModalSalarios}
       >
         <View style={estilos.fondoModal}>
-          <View style={estilos.tarjetaModal}>
-            <View style={estilos.encabezadoModal}>
-              <Text style={estilos.tituloModal}>
-                {TEXTOS_PRESTACIONES.salariosTitulo}
-              </Text>
-              <Pressable
-                onPress={cerrarModalSalarios}
-                accessibilityRole="button"
-                accessibilityLabel="Cerrar últimos 6 salarios"
-                style={estilos.botonCerrarModal}
-              >
-                <Text style={estilos.textoCerrarModal} accessible={false}>
-                  ✕
+          <KeyboardAvoidingView
+            style={estilos.contenedorTeclado}
+            behavior={Platform.OS === "ios" ? "padding" : "height"}
+          >
+            <View style={estilos.tarjetaModal}>
+              <View style={estilos.encabezadoModal}>
+                <Text style={estilos.tituloModal}>
+                  {TEXTOS_PRESTACIONES.salariosTitulo}
                 </Text>
-              </Pressable>
+                <Pressable
+                  onPress={cerrarModalSalarios}
+                  accessibilityRole="button"
+                  accessibilityLabel="Cerrar últimos 6 salarios"
+                  style={estilos.botonCerrarModal}
+                >
+                  <Text style={estilos.textoCerrarModal} accessible={false}>
+                    ✕
+                  </Text>
+                </Pressable>
+              </View>
+              <Text style={estilos.ayudaModal}>
+                {TEXTOS_PRESTACIONES.salariosAyuda}
+              </Text>
+              <ScrollView
+                ref={scrollSalariosRef}
+                keyboardShouldPersistTaps="handled"
+                keyboardDismissMode="on-drag"
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={estilos.contenidoScrollModal}
+                style={estilos.scrollModal}
+              >
+                {devengado.map((valor, indice) => (
+                  <CampoMoneda
+                    key={indice}
+                    etiqueta={`Salario ${indice + 1}`}
+                    valor={valor}
+                    onChangeText={(texto) => actualizarSalario(indice, texto)}
+                    onFocus={() => enfocarSalario(indice)}
+                    marcador="Q. 0.00"
+                    testID={`salario-${indice + 1}`}
+                  />
+                ))}
+              </ScrollView>
+              <BotonPrincipal
+                titulo="Listo"
+                onPress={() => {
+                  setSalariosTocado(true);
+                  setModalSalarios(false);
+                }}
+              />
             </View>
-            <Text style={estilos.ayudaModal}>
-              {TEXTOS_PRESTACIONES.salariosAyuda}
-            </Text>
-            <ScrollView
-              keyboardShouldPersistTaps="handled"
-              showsVerticalScrollIndicator={false}
-              style={estilos.scrollModal}
-            >
-              {devengado.map((valor, indice) => (
-                <CampoMoneda
-                  key={indice}
-                  etiqueta={`Salario ${indice + 1}`}
-                  valor={valor}
-                  onChangeText={(texto) => actualizarSalario(indice, texto)}
-                  marcador="Q. 0.00"
-                  testID={`salario-${indice + 1}`}
-                />
-              ))}
-            </ScrollView>
-            <BotonPrincipal
-              titulo="Listo"
-              onPress={() => {
-                setSalariosTocado(true);
-                setModalSalarios(false);
-              }}
-            />
-          </View>
+          </KeyboardAvoidingView>
         </View>
       </Modal>
     </SafeAreaView>
@@ -718,6 +737,9 @@ const estilos = StyleSheet.create({
   pantalla: {
     flex: 1,
     backgroundColor: colores.fondo,
+  },
+  contenedorTeclado: {
+    flex: 1,
   },
   contenido: {
     paddingHorizontal: dimensiones.margenLateral,
@@ -897,5 +919,8 @@ const estilos = StyleSheet.create({
   },
   scrollModal: {
     marginBottom: espaciado.sm,
+  },
+  contenidoScrollModal: {
+    paddingBottom: 96,
   },
 });

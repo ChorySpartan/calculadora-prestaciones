@@ -6,6 +6,7 @@ import {
   TEXTOS_CONTACTO,
   URL_POLITICA_PRIVACIDAD,
 } from "@/content/informativas";
+import { TEXTOS_COMPARTIR } from "@/content/compartir";
 import {
   construirCuerpoContacto,
   construirUrlCorreoContacto,
@@ -20,6 +21,41 @@ describe("contenido informativo P15", () => {
       expect(tarjeta.articulo.length).toBeGreaterThan(0);
       expect(tarjeta.revision).toBe("diciembre de 2026");
     }
+  });
+
+  test("incluye las 3 tarjetas nuevas de salario ordinario y comisiones", () => {
+    expect(TARJETAS_SABIAS_QUE).toHaveLength(10);
+    const salarioOrdinario = TARJETAS_SABIAS_QUE.find((item) =>
+      item.titulo.includes("Salario ordinario en Guatemala"),
+    );
+    expect(salarioOrdinario?.texto).toContain("Q. 250.00");
+    expect(salarioOrdinario?.texto).toContain("IGSS e ISR");
+    expect(salarioOrdinario?.texto).toContain("bonificación incentivo");
+
+    const comisiones = TARJETAS_SABIAS_QUE.find((item) =>
+      item.titulo.includes("Comisiones regulares"),
+    );
+    expect(comisiones?.texto).toContain("habitual");
+    expect(comisiones?.articulo).toContain("Art. 88");
+    expect(comisiones?.articulo).toContain("Decreto 1441");
+
+    const tipos = TARJETAS_SABIAS_QUE.find((item) =>
+      item.titulo.includes("Tipos de comisiones"),
+    );
+    for (const tipo of [
+      "ventas",
+      "cobros",
+      "recuperación de cartera",
+      "producción",
+      "destajo",
+      "metas",
+    ]) {
+      expect(tipos?.texto).toContain(tipo);
+    }
+  });
+
+  test("ya no muestra el texto del menú de compartir de Android", () => {
+    expect("subtituloMenu" in TEXTOS_COMPARTIR).toBe(false);
   });
 
   test("incluye la tarjeta de bono 14 y aguinaldo no pagados con artículo verificado", () => {

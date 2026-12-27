@@ -382,11 +382,6 @@ function ContenidoResultado({
         />
       ) : null}
 
-      <Aviso
-        texto={TEXTOS_RESULTADO.avisoDiaTerminacion}
-        estilo={estilos.aviso}
-      />
-
       <Text style={estilos.legalFinal}>{TEXTOS_RESULTADO.avisoLegal}</Text>
     </>
   );

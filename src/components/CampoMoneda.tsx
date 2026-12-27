@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 
 import { bordes, colores, espaciado, radios, pesosTexto, tamanosTexto } from "@/theme";
@@ -11,8 +12,10 @@ export interface CampoMonedaProps {
   error?: string;
   deshabilitado?: boolean;
   accesibilidadEtiqueta?: string;
+  accionEtiqueta?: ReactNode;
   testID?: string;
   onBlur?: () => void;
+  onFocus?: () => void;
 }
 
 export function CampoMoneda({
@@ -24,18 +27,24 @@ export function CampoMoneda({
   error,
   deshabilitado = false,
   accesibilidadEtiqueta,
+  accionEtiqueta,
   testID,
   onBlur,
+  onFocus,
 }: CampoMonedaProps) {
   const mensaje = error ?? ayuda;
 
   return (
     <View style={estilos.contenedor}>
-      <Text style={estilos.etiqueta}>{etiqueta}</Text>
+      <View style={estilos.filaEtiqueta}>
+        <Text style={estilos.etiqueta}>{etiqueta}</Text>
+        {accionEtiqueta}
+      </View>
       <TextInput
         value={valor}
         onChangeText={onChangeText}
         onBlur={onBlur}
+        onFocus={onFocus}
         editable={!deshabilitado}
         keyboardType="decimal-pad"
         placeholder={marcador}
@@ -66,8 +75,15 @@ const estilos = StyleSheet.create({
   contenedor: {
     marginBottom: espaciado.md,
   },
-  etiqueta: {
+  filaEtiqueta: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     marginBottom: espaciado.sm,
+  },
+  etiqueta: {
+    flex: 1,
+    marginRight: espaciado.sm,
     fontSize: tamanosTexto.etiqueta,
     fontWeight: pesosTexto.seminegrita,
     color: colores.texto,

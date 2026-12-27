@@ -74,6 +74,27 @@ export const TARJETAS_SABIAS_QUE: readonly TarjetaInformativa[] = [
       "Decreto 42-92, Arts. 1, 3 y 4; Decreto 76-78, Arts. 1, 5 y 9",
     revision: REVISION_LEGAL,
   },
+  {
+    titulo: "Salario ordinario en Guatemala",
+    texto:
+      "Revisa tu boleta de pago o contrato: el salario ordinario es el sueldo base devengado por la jornada ordinaria antes de IGSS e ISR, sin sumar la bonificación incentivo de Q. 250.00 ni horas extras.",
+    articulo: "Código de Trabajo, Art. 88",
+    revision: REVISION_LEGAL,
+  },
+  {
+    titulo: "Comisiones regulares como parte del salario ordinario",
+    texto:
+      "Cuando las comisiones se pactan y se reciben de forma habitual, forman parte del salario ordinario para calcular prestaciones y demás derechos laborales.",
+    articulo: "Código de Trabajo, Art. 88, Decreto 1441",
+    revision: REVISION_LEGAL,
+  },
+  {
+    titulo: "Tipos de comisiones habituales",
+    texto:
+      "Las comisiones habituales pueden ser por ventas, cobros o recuperación de cartera, producción o destajo, y bonos por cumplimiento de metas.",
+    articulo: "Código de Trabajo, Art. 88; Decreto 1441",
+    revision: REVISION_LEGAL,
+  },
 ];
 
 export interface SeccionPolitica {

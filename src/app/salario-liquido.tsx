@@ -13,8 +13,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { BannerAd } from "@/ads/BannerAd";
 import {
   Aviso,
+  BotonAyuda,
   BotonCompartir,
-  BotonPrincipal,
   CampoMoneda,
   CasillaVerificacion,
   FilaResultado,
@@ -36,11 +36,58 @@ import { formatoMoneda } from "@/utils/formatoMoneda";
 import { parsearMonto } from "@/utils/validaciones";
 import { construirTextoCompartirSalarioLiquido } from "@/utils/compartirResultado";
 
+function round2(valor: number): number {
+  return Math.round((valor + Number.EPSILON) * 100) / 100;
+}
+
+interface FilaInterruptorProps {
+  etiqueta: string;
+  activo: boolean;
+  onCambio: (valor: boolean) => void;
+  monto?: string;
+  testID: string;
+}
+
+function FilaInterruptor({
+  etiqueta,
+  activo,
+  onCambio,
+  monto,
+  testID,
+}: FilaInterruptorProps) {
+  return (
+    <Pressable
+      onPress={() => onCambio(!activo)}
+      accessibilityRole="switch"
+      accessibilityLabel={etiqueta}
+      accessibilityState={{ checked: activo }}
+      testID={testID}
+      style={estilos.filaInterruptor}
+    >
+      <Text style={estilos.etiquetaInterruptor}>{etiqueta}</Text>
+      {monto ? <Text style={estilos.montoBonificacion}>{monto}</Text> : null}
+      <Switch
+        value={activo}
+        onValueChange={onCambio}
+        trackColor={{ false: colores.borde, true: colores.primario }}
+        thumbColor={colores.tarjeta}
+        ios_backgroundColor={colores.borde}
+        pointerEvents="none"
+        accessible={false}
+      />
+    </Pressable>
+  );
+}
+
 export default function SalarioLiquidoScreen() {
   const [brutoTexto, setBrutoTexto] = useState("");
   const [brutoTocado, setBrutoTocado] = useState(false);
   const [descontarIgss, setDescontarIgss] = useState(false);
   const [bonificacion, setBonificacion] = useState(false);
+  const [otrosActivo, setOtrosActivo] = useState(false);
+  const [otrosTexto, setOtrosTexto] = useState("");
+  const [otrosTocado, setOtrosTocado] = useState(false);
+  const [mostrarAyudaBruto, setMostrarAyudaBruto] = useState(false);
   const [errorCompartir, setErrorCompartir] = useState(false);
 
   const bruto = parsearMonto(brutoTexto);
@@ -49,6 +96,14 @@ export default function SalarioLiquidoScreen() {
     brutoTocado && !brutoValido
       ? TEXTOS_SALARIO_LIQUIDO.errorBruto
       : undefined;
+
+  const otrosMontoCalc = parsearMonto(otrosTexto);
+  const otrosValido = otrosMontoCalc !== null && otrosMontoCalc > 0;
+  const errorOtros =
+    otrosActivo && otrosTocado && !otrosValido
+      ? TEXTOS_SALARIO_LIQUIDO.errorOtros
+      : undefined;
+  const otrosMonto = otrosActivo && otrosValido ? (otrosMontoCalc ?? 0) : 0;
 
   const resultado = useMemo(() => {
     if (!brutoValido || bruto === null) {
@@ -62,8 +117,10 @@ export default function SalarioLiquidoScreen() {
   }, [brutoValido, bruto, descontarIgss, bonificacion]);
 
   const igss = resultado?.igss ?? 0;
-  const total = resultado?.liquido ?? 0;
-  const formularioValido = brutoValido;
+  const total = resultado ? round2(resultado.liquido + otrosMonto) : 0;
+  const resultadoCompartir = resultado
+    ? { ...resultado, liquido: total }
+    : null;
 
   const volverAlMenu = () => {
     if (router.canGoBack()) {
@@ -93,13 +150,13 @@ export default function SalarioLiquidoScreen() {
           </Pressable>
           <BotonCompartir
             mensaje={() =>
-              resultado
-                ? construirTextoCompartirSalarioLiquido(resultado)
+              resultadoCompartir
+                ? construirTextoCompartirSalarioLiquido(resultadoCompartir)
                 : ""
             }
             etiquetaAccesibilidad={TEXTOS_COMPARTIR.etiquetaCompartir}
             onError={() => setErrorCompartir(true)}
-            deshabilitado={!resultado}
+            deshabilitado={!resultadoCompartir}
             testID="compartir-salario-liquido"
           />
         </View>
@@ -122,8 +179,29 @@ export default function SalarioLiquidoScreen() {
           onChangeText={setBrutoTexto}
           onBlur={() => setBrutoTocado(true)}
           error={errorBruto}
+          accionEtiqueta={
+            <BotonAyuda
+              activo={mostrarAyudaBruto}
+              onPress={() => setMostrarAyudaBruto((previo) => !previo)}
+              accesibilidadEtiqueta={
+                TEXTOS_SALARIO_LIQUIDO.ayudaSalarioBrutoEtiqueta
+              }
+              testID="ayuda-salario-bruto"
+            />
+          }
           testID="salario-bruto"
         />
+
+        {mostrarAyudaBruto ? (
+          <View style={estilos.panelAyuda}>
+            <Text style={estilos.textoAyuda}>
+              {TEXTOS_SALARIO_LIQUIDO.ayudaCalculoBruto}
+            </Text>
+            <Text style={estilos.textoAyuda}>
+              {TEXTOS_SALARIO_LIQUIDO.ayudaSalarioOrdinarioMensual}
+            </Text>
+          </View>
+        ) : null}
 
         <View style={estilos.tarjeta}>
           <Text style={estilos.tituloTarjeta}>
@@ -145,49 +223,49 @@ export default function SalarioLiquidoScreen() {
           <Text style={estilos.tituloTarjeta}>
             {TEXTOS_SALARIO_LIQUIDO.ingresosAdicionales}
           </Text>
-          <Pressable
-            onPress={() => setBonificacion((previo) => !previo)}
-            accessibilityRole="switch"
-            accessibilityLabel={TEXTOS_SALARIO_LIQUIDO.bonificacion}
-            accessibilityState={{ checked: bonificacion }}
+          <FilaInterruptor
+            etiqueta={TEXTOS_SALARIO_LIQUIDO.bonificacion}
+            activo={bonificacion}
+            onCambio={setBonificacion}
+            monto={formatoMoneda(PARAMETROS.bonificacionIncentivo)}
             testID="bonificacion-incentivo"
-            style={estilos.filaInterruptor}
-          >
-            <Text style={estilos.etiquetaInterruptor}>
-              {TEXTOS_SALARIO_LIQUIDO.bonificacion}
-            </Text>
-            <Text style={estilos.montoBonificacion}>
-              {formatoMoneda(PARAMETROS.bonificacionIncentivo)}
-            </Text>
-            <Switch
-              value={bonificacion}
-              onValueChange={setBonificacion}
-              trackColor={{ false: colores.borde, true: colores.primario }}
-              thumbColor={colores.tarjeta}
-              ios_backgroundColor={colores.borde}
-              pointerEvents="none"
-              accessible={false}
-            />
-          </Pressable>
+          />
+          <View style={estilos.separador} />
+          <FilaInterruptor
+            etiqueta={TEXTOS_SALARIO_LIQUIDO.otros}
+            activo={otrosActivo}
+            onCambio={setOtrosActivo}
+            testID="otros-ingresos"
+          />
+          {otrosActivo ? (
+            <View style={estilos.bloqueOtros}>
+              <CampoMoneda
+                etiqueta={TEXTOS_SALARIO_LIQUIDO.otrosMonto}
+                valor={otrosTexto}
+                onChangeText={setOtrosTexto}
+                onBlur={() => setOtrosTocado(true)}
+                ayuda={TEXTOS_SALARIO_LIQUIDO.otrosDetalle}
+                error={errorOtros}
+                testID="monto-otros-ingresos"
+              />
+            </View>
+          ) : null}
         </View>
 
-        <BotonPrincipal
-          titulo={TEXTOS_SALARIO_LIQUIDO.calcular}
-          onPress={() => setBrutoTocado(true)}
-          deshabilitado={!formularioValido}
-          testID="calcular-salario-liquido"
-        />
-
         <View style={estilos.tarjetaTotal}>
+          {otrosActivo ? (
+            <FilaResultado
+              etiqueta={TEXTOS_SALARIO_LIQUIDO.otrosDetalle}
+              monto={otrosMonto}
+              testID="otros-salario-liquido"
+            />
+          ) : null}
           <FilaResultado
             etiqueta={TEXTOS_SALARIO_LIQUIDO.totalTitulo}
             monto={total}
             esTotal
             testID="total-salario-liquido"
           />
-          <Text style={estilos.ayudaTotal}>
-            {TEXTOS_SALARIO_LIQUIDO.totalAyuda}
-          </Text>
         </View>
 
         <Aviso texto={TEXTOS_SALARIO_LIQUIDO.avisoLegal} />
@@ -234,6 +312,21 @@ const estilos = StyleSheet.create({
     fontWeight: pesosTexto.negrita,
     color: colores.primario,
   },
+  panelAyuda: {
+    marginTop: -espaciado.xs,
+    marginBottom: espaciado.md,
+    padding: espaciado.md,
+    borderRadius: radios.campo,
+    borderWidth: bordes.fino,
+    borderColor: colores.borde,
+    backgroundColor: colores.primarioSuave,
+  },
+  textoAyuda: {
+    marginBottom: espaciado.xs,
+    fontSize: tamanosTexto.etiqueta,
+    lineHeight: 20,
+    color: colores.texto,
+  },
   tarjeta: {
     padding: espaciado.lg,
     marginBottom: espaciado.md,
@@ -270,19 +363,21 @@ const estilos = StyleSheet.create({
     fontWeight: pesosTexto.seminegrita,
     color: colores.primario,
   },
+  separador: {
+    height: bordes.fino,
+    backgroundColor: colores.borde,
+    marginVertical: espaciado.xs,
+  },
+  bloqueOtros: {
+    marginTop: espaciado.sm,
+  },
   tarjetaTotal: {
-    marginTop: espaciado.lg,
+    marginTop: espaciado.md,
     marginBottom: espaciado.lg,
     padding: espaciado.lg,
     borderRadius: radios.tarjeta,
     borderWidth: bordes.fino,
     borderColor: colores.borde,
     backgroundColor: colores.tarjeta,
-  },
-  ayudaTotal: {
-    marginTop: espaciado.xs,
-    fontSize: tamanosTexto.etiqueta,
-    lineHeight: 20,
-    color: colores.textoSuave,
   },
 });

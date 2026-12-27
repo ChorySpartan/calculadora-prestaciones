@@ -1,4 +1,5 @@
 export * from "./Aviso";
+export * from "./BotonAyuda";
 export * from "./BotonCompartir";
 export * from "./BotonPrincipal";
 export * from "./CampoFecha";
@@ -9,5 +10,6 @@ export * from "./CasillaVerificacion";
 export * from "./FilaResultado";
 export * from "./FilaSelector";
 export * from "./PantallaEnConstruccion";
+export * from "./PantallaInicio";
 export * from "./SelectorModal";
 export * from "./TarjetaMenu";

@@ -10,7 +10,6 @@ export const TEXTOS_COMPARTIR = {
   avisoLegal: "Cálculo de referencia, no constituye asesoría legal.",
   etiquetaCompartir: "Compartir resumen",
   etiquetaCompartirApp: "Compartir la aplicación",
-  subtituloMenu: "Abre el menú de compartir del sistema Android",
   tituloDialogo: "Compartir resumen",
   error: "No se pudo abrir el menú para compartir. Inténtalo de nuevo.",
 } as const;

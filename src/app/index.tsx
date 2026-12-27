@@ -4,7 +4,6 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { BannerAd } from "@/ads/BannerAd";
 import { BotonCompartir, TarjetaMenu } from "@/components";
-import { TEXTOS_COMPARTIR } from "@/content/compartir";
 import {
   colores,
   dimensiones,
@@ -16,7 +15,12 @@ import {
 interface OpcionMenu {
   titulo: string;
   icono: string;
-  ruta: "/prestaciones" | "/salario-liquido" | "/horas-extras" | "/sabias-que";
+  ruta:
+    | "/prestaciones"
+    | "/salario-liquido"
+    | "/bono14-aguinaldo"
+    | "/horas-extras"
+    | "/sabias-que";
   variante?: "normal" | "suave";
 }
 
@@ -30,6 +34,11 @@ const OPCIONES_MENU: readonly OpcionMenu[] = [
     titulo: "Salario Líquido",
     icono: "▥",
     ruta: "/salario-liquido",
+  },
+  {
+    titulo: "Bono 14 y Aguinaldo",
+    icono: "▧",
+    ruta: "/bono14-aguinaldo",
   },
   {
     titulo: "Horas Extras",
@@ -57,9 +66,6 @@ export default function MenuPrincipalScreen() {
           </Text>
           <BotonCompartir testID="compartir-menu" />
         </View>
-        <Text style={estilos.subtituloCompartir}>
-          {TEXTOS_COMPARTIR.subtituloMenu}
-        </Text>
 
         <View style={estilos.tarjetas}>
           {OPCIONES_MENU.map((opcion) => (
@@ -129,13 +135,8 @@ const estilos = StyleSheet.create({
     fontWeight: pesosTexto.negrita,
     color: colores.primario,
   },
-  subtituloCompartir: {
-    marginBottom: espaciado.xl,
-    fontSize: tamanosTexto.auxiliar,
-    color: colores.textoSuave,
-    textAlign: "right",
-  },
   tarjetas: {
+    marginTop: espaciado.xl,
     gap: dimensiones.separacionTarjetas,
   },
   pie: {

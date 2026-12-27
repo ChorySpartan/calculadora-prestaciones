@@ -7,7 +7,6 @@ import { BannerAd } from "@/ads/BannerAd";
 import {
   Aviso,
   BotonCompartir,
-  BotonPrincipal,
   CampoMoneda,
   CampoNumero,
   FilaResultado,
@@ -89,7 +88,6 @@ export default function HorasExtrasScreen() {
   }, [salarioValido, salario, horasValidas, horas, jornada]);
 
   const total = resultado?.total ?? 0;
-  const formularioValido = salarioValido && horasValidas;
 
   const volverAlMenu = () => {
     if (router.canGoBack()) {
@@ -174,16 +172,6 @@ export default function HorasExtrasScreen() {
           testID="selector-jornada-horas"
         />
 
-        <BotonPrincipal
-          titulo={TEXTOS_HORAS_EXTRAS.calcular}
-          onPress={() => {
-            setSalarioTocado(true);
-            setHorasTocado(true);
-          }}
-          deshabilitado={!formularioValido}
-          testID="calcular-horas-extras"
-        />
-
         <View style={estilos.tarjetaTotal}>
           <FilaResultado
             etiqueta={TEXTOS_HORAS_EXTRAS.totalTitulo}
@@ -191,9 +179,6 @@ export default function HorasExtrasScreen() {
             esTotal
             testID="total-horas-extras"
           />
-          <Text style={estilos.ayudaTotal}>
-            {TEXTOS_HORAS_EXTRAS.totalAyuda}
-          </Text>
         </View>
 
         <Aviso texto={TEXTOS_HORAS_EXTRAS.avisoLegal} />
@@ -261,11 +246,5 @@ const estilos = StyleSheet.create({
     borderWidth: bordes.fino,
     borderColor: colores.borde,
     backgroundColor: colores.tarjeta,
-  },
-  ayudaTotal: {
-    marginTop: espaciado.xs,
-    fontSize: tamanosTexto.etiqueta,
-    lineHeight: 20,
-    color: colores.textoSuave,
   },
 });
