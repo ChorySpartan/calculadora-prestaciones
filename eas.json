@@ -5,9 +5,7 @@
   },
   "build": {
     "base": {
-      "env": {
-        "EXPO_PUBLIC_ADMOB_ENABLED": "true"
-      }
+      "env": {}
     },
     "development": {
       "extends": "base",
