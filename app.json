@@ -5,7 +5,7 @@
                  "scheme":  "calculadora-prestaciones",
                  "version":  "1.0.0",
                  "orientation":  "portrait",
-                 "icon":  "./assets/icon.png",
+                 "icon":  "./assets/icono.png",
                  "userInterfaceStyle":  "light",
                  "ios":  {
                              "supportsTablet":  true
@@ -14,10 +14,8 @@
                                  "package":  "com.calculadoraprestaciones.app",
                                  "versionCode":  1,
                                  "adaptiveIcon":  {
-                                                      "backgroundColor":  "#E6F4FE",
-                                                      "foregroundImage":  "./assets/android-icon-foreground.png",
-                                                      "backgroundImage":  "./assets/android-icon-background.png",
-                                                      "monochromeImage":  "./assets/android-icon-monochrome.png"
+                                                      "backgroundColor":  "#143B28",
+                                                      "foregroundImage":  "./assets/icono.png"
                                                   },
                                  "predictiveBackGestureEnabled":  false
                              },
