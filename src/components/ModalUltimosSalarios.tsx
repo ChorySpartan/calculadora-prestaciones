@@ -22,24 +22,35 @@ export interface ModalUltimosSalariosProps {
   valores: readonly string[];
   titulo: string;
   ayuda?: string;
+  cantidad?: number;
   onChangeValor: (indice: number, texto: string) => void;
+  onChangeCantidad?: (cantidad: number) => void;
   onCerrar: () => void;
   onListo: () => void;
   testID?: string;
 }
+
+const CANTIDADES_SALARIOS = [1, 2, 3, 4, 5, 6] as const;
 
 export function ModalUltimosSalarios({
   visible,
   valores,
   titulo,
   ayuda,
+  cantidad,
   onChangeValor,
+  onChangeCantidad,
   onCerrar,
   onListo,
   testID,
 }: ModalUltimosSalariosProps) {
   const scrollRef = useRef<ScrollViewInstance>(null);
   const indiceEnfocadoRef = useRef<number | null>(null);
+  const cantidadVisible = Math.min(
+    6,
+    Math.max(1, cantidad ?? valores.length),
+  );
+  const valoresVisibles = valores.slice(0, cantidadVisible);
 
   const enfocarSalario = (indice: number) => {
     const destino = calcularDesplazamientoSalario(indice);
@@ -88,6 +99,35 @@ export function ModalUltimosSalarios({
             </Pressable>
           </View>
           {ayuda ? <Text style={estilos.ayuda}>{ayuda}</Text> : null}
+          <Text style={estilos.etiquetaCantidad}>Cantidad de salarios</Text>
+          <View style={estilos.selectorCantidad} testID="selector-cantidad-salarios">
+            {CANTIDADES_SALARIOS.map((opcion) => {
+              const activa = opcion === cantidadVisible;
+              return (
+                <Pressable
+                  key={opcion}
+                  onPress={() => {
+                    indiceEnfocadoRef.current = null;
+                    onChangeCantidad?.(opcion);
+                  }}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Mostrar ${opcion} ${opcion === 1 ? "salario" : "salarios"}`}
+                  accessibilityState={{ selected: activa }}
+                  style={[estilos.opcionCantidad, activa ? estilos.opcionCantidadActiva : null]}
+                  testID={`cantidad-salarios-${opcion}`}
+                >
+                  <Text
+                    style={[
+                      estilos.textoOpcionCantidad,
+                      activa ? estilos.textoOpcionCantidadActiva : null,
+                    ]}
+                  >
+                    {opcion}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
           <ScrollView
             ref={scrollRef}
             style={estilos.scroll}
@@ -96,7 +136,7 @@ export function ModalUltimosSalarios({
             keyboardDismissMode="on-drag"
             showsVerticalScrollIndicator={false}
           >
-            {valores.map((valor, indice) => (
+            {valoresVisibles.map((valor, indice) => (
               <CampoMoneda
                 key={indice}
                 etiqueta={`Salario ${indice + 1}`}
@@ -169,6 +209,39 @@ const estilos = StyleSheet.create({
     fontSize: tamanosTexto.auxiliar,
     lineHeight: 17,
     color: colores.textoSuave,
+  },
+  etiquetaCantidad: {
+    marginBottom: espaciado.xs,
+    fontSize: tamanosTexto.etiqueta,
+    fontWeight: pesosTexto.seminegrita,
+    color: colores.texto,
+  },
+  selectorCantidad: {
+    flexDirection: "row",
+    gap: espaciado.xs,
+    marginBottom: espaciado.md,
+  },
+  opcionCantidad: {
+    flex: 1,
+    minHeight: 40,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: radios.campo,
+    borderWidth: bordes.fino,
+    borderColor: colores.borde,
+    backgroundColor: colores.fondo,
+  },
+  opcionCantidadActiva: {
+    borderColor: colores.primario,
+    backgroundColor: colores.primarioSuave,
+  },
+  textoOpcionCantidad: {
+    fontSize: tamanosTexto.etiqueta,
+    fontWeight: pesosTexto.seminegrita,
+    color: colores.textoSuave,
+  },
+  textoOpcionCantidadActiva: {
+    color: colores.primario,
   },
   scroll: {
     flex: 1,

@@ -1,5 +1,9 @@
 import { calcularAguinaldo } from "@/domain/aguinaldo";
 import { calcularBono14 } from "@/domain/bono14";
+import {
+  ErrorDatosDevengado,
+  normalizarDevengadoA6,
+} from "@/utils/adaptadorDevengado";
 import { formatoMoneda } from "@/utils/formatoMoneda";
 
 function round2(valor: number): number {
@@ -49,12 +53,16 @@ export function calcularAcumuladoBono14Aguinaldo({
   const total = round2(bono14.total + aguinaldo.total);
 
   let promedio6: number | null = null;
-  if (
-    ultimos6Salarios.length === 6 &&
-    ultimos6Salarios.every((valor) => Number.isFinite(valor) && valor >= 0)
-  ) {
-    const suma = ultimos6Salarios.reduce((acumulado, valor) => acumulado + valor, 0);
-    promedio6 = round2(suma / 6);
+  if (ultimos6Salarios.length > 0) {
+    try {
+      const normalizados = normalizarDevengadoA6(ultimos6Salarios);
+      const suma = normalizados.reduce((acumulado, valor) => acumulado + valor, 0);
+      promedio6 = round2(suma / normalizados.length);
+    } catch (error) {
+      if (!(error instanceof ErrorDatosDevengado)) {
+        throw error;
+      }
+    }
   }
 
   return {

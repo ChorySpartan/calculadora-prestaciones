@@ -86,6 +86,7 @@ export default function Bono14AguinaldoScreen() {
     "",
     "",
   ]);
+  const [cantidadSalarios, setCantidadSalarios] = useState(6);
   const [salariosTocado, setSalariosTocado] = useState(false);
   const [modalSalarios, setModalSalarios] = useState(false);
 
@@ -106,10 +107,11 @@ export default function Bono14AguinaldoScreen() {
     () => devengado.map((valor) => parsearMonto(valor)),
     [devengado],
   );
-  const salariosValidos = salariosNumeros.filter(
+  const salariosActivos = salariosNumeros.slice(0, cantidadSalarios);
+  const salariosValidos = salariosActivos.filter(
     (valor): valor is number => valor !== null && valor > 0,
   );
-  const salariosCompletos = salariosValidos.length === 6;
+  const salariosCompletos = salariosValidos.length === cantidadSalarios;
   const errorSalarios =
     salariosTocado && !salariosCompletos
       ? TEXTOS_BONO14_AGUINALDO.errorSalarios
@@ -153,7 +155,7 @@ export default function Bono14AguinaldoScreen() {
   };
 
   const cerrarModalSalarios = () => {
-    if (devengado.some((valor) => valor.trim() !== "")) {
+    if (devengado.slice(0, cantidadSalarios).some((valor) => valor.trim() !== "")) {
       setSalariosTocado(true);
     }
     setModalSalarios(false);
@@ -212,7 +214,7 @@ export default function Bono14AguinaldoScreen() {
 
           <FilaSelector
             titulo={TEXTOS_BONO14_AGUINALDO.salariosTitulo}
-            subtitulo={`${salariosValidos.length} de 6 salarios ingresados`}
+            subtitulo={`${salariosValidos.length} de ${cantidadSalarios} salarios ingresados`}
             icono="▥"
             onPress={() => setModalSalarios(true)}
             error={errorSalarios}
@@ -304,7 +306,12 @@ export default function Bono14AguinaldoScreen() {
         valores={devengado}
         titulo={TEXTOS_BONO14_AGUINALDO.salariosTitulo}
         ayuda={TEXTOS_BONO14_AGUINALDO.salariosAyuda}
+        cantidad={cantidadSalarios}
         onChangeValor={actualizarSalario}
+        onChangeCantidad={(cantidad) => {
+          setCantidadSalarios(cantidad);
+          setSalariosTocado(false);
+        }}
         onCerrar={cerrarModalSalarios}
         onListo={() => {
           setSalariosTocado(true);

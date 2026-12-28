@@ -1,4 +1,5 @@
 import { calcularAcumuladoBono14Aguinaldo } from "@/utils/bono14Aguinaldo";
+import { formatoMoneda } from "@/utils/formatoMoneda";
 
 describe("acumulado de Bono 14 y Aguinaldo", () => {
   test("calcula ambos conceptos proporcionales y su total con formato Q.", () => {
@@ -46,5 +47,44 @@ describe("acumulado de Bono 14 y Aguinaldo", () => {
     expect(resultado.aguinaldo.monto).toBe(4200);
     expect(resultado.promedio6).toBe(4250);
     expect(resultado.promedio6Formateado).toBe("Q. 4,250.00");
+  });
+
+  test.each([1, 2, 3, 4, 5, 6])(
+    "acepta %i salarios y muestra el promedio de los disponibles",
+    (cantidad) => {
+      const salarios = Array.from(
+        { length: cantidad },
+        (_, indice) => 3000 + indice * 100,
+      );
+      const esperado =
+        salarios.reduce((acumulado, valor) => acumulado + valor, 0) / cantidad;
+
+      const resultado = calcularAcumuladoBono14Aguinaldo({
+        fechaInicio: "2026-07-01",
+        fechaCorte: "2026-08-20",
+        salarioOrdinario: 3000,
+        ultimos6Salarios: salarios,
+      });
+
+      expect(resultado.promedio6).toBeCloseTo(esperado, 10);
+      expect(resultado.promedio6Formateado).toBe(formatoMoneda(esperado));
+      expect(resultado.bono14.monto).toBe(419.18);
+      expect(resultado.aguinaldo.monto).toBe(419.18);
+      expect(resultado.total).toBe(838.36);
+    },
+  );
+
+  test("lista inválida de salarios no rompe el cálculo y deja promedio en null", () => {
+    const resultado = calcularAcumuladoBono14Aguinaldo({
+      fechaInicio: "2026-07-01",
+      fechaCorte: "2026-08-20",
+      salarioOrdinario: 3000,
+      ultimos6Salarios: [3000, -1],
+    });
+
+    expect(resultado.bono14.monto).toBe(419.18);
+    expect(resultado.aguinaldo.monto).toBe(419.18);
+    expect(resultado.promedio6).toBeNull();
+    expect(resultado.promedio6Formateado).toBeNull();
   });
 });

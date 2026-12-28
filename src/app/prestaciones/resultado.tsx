@@ -27,6 +27,7 @@ import {
   tamanosTexto,
 } from "@/theme";
 import { formatoMoneda } from "@/utils/formatoMoneda";
+import { normalizarDevengadoA6 } from "@/utils/adaptadorDevengado";
 import { parseFechaIso } from "@/utils/validaciones";
 import { construirTextoCompartirPrestaciones } from "@/utils/compartirResultado";
 
@@ -110,11 +111,14 @@ function construirCarga(params: Parametros): CargaResultado {
     return { error: TEXTOS_RESULTADO.errorCarga };
   }
 
-  const devengado = devengadoTexto.split(",").map((valor) => Number(valor));
-  if (
-    devengado.length !== 6 ||
-    devengado.some((valor) => !Number.isFinite(valor))
-  ) {
+  if (devengadoTexto.trim() === "") {
+    return { error: TEXTOS_RESULTADO.errorCarga };
+  }
+  const valoresDevengado = devengadoTexto.split(",").map((valor) => Number(valor));
+  let devengado: number[];
+  try {
+    devengado = normalizarDevengadoA6(valoresDevengado);
+  } catch {
     return { error: TEXTOS_RESULTADO.errorCarga };
   }
 

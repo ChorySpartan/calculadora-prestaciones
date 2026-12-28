@@ -96,6 +96,7 @@ export default function PrestacionesScreen() {
     "",
     "",
   ]);
+  const [cantidadSalarios, setCantidadSalarios] = useState(6);
   const [salariosTocado, setSalariosTocado] = useState(false);
   const [salarioOrdinario, setSalarioOrdinario] = useState("");
   const [salarioTocado, setSalarioTocado] = useState(false);
@@ -133,10 +134,11 @@ export default function PrestacionesScreen() {
     () => devengado.map((valor) => parsearMonto(valor)),
     [devengado],
   );
-  const salariosValidos = salariosNumeros.filter(
+  const salariosActivos = salariosNumeros.slice(0, cantidadSalarios);
+  const salariosValidos = salariosActivos.filter(
     (valor): valor is number => valor !== null && valor > 0,
   );
-  const salariosCompletos = salariosValidos.length === 6;
+  const salariosCompletos = salariosValidos.length === cantidadSalarios;
   const errorSalarios =
     salariosTocado && !salariosCompletos
       ? TEXTOS_PRESTACIONES.errorSalarios
@@ -298,7 +300,7 @@ export default function PrestacionesScreen() {
   };
 
   const cerrarModalSalarios = () => {
-    if (devengado.some((valor) => valor.trim() !== "")) {
+    if (devengado.slice(0, cantidadSalarios).some((valor) => valor.trim() !== "")) {
       setSalariosTocado(true);
     }
     setModalSalarios(false);
@@ -329,7 +331,7 @@ export default function PrestacionesScreen() {
         fechaFin,
         tipoTerminacion,
         jornada,
-        devengado: salariosNumeros.map((valor) => valor ?? 0).join(","),
+        devengado: salariosValidos.join(","),
         salarioOrdinario: String(salarioMonto),
         promedioVacaciones:
           promedioMonto !== null ? String(promedioMonto) : "",
@@ -416,7 +418,7 @@ export default function PrestacionesScreen() {
 
         <FilaSelector
           titulo={TEXTOS_PRESTACIONES.salariosTitulo}
-          subtitulo={`${salariosValidos.length} de 6 salarios ingresados`}
+          subtitulo={`${salariosValidos.length} de ${cantidadSalarios} salarios ingresados`}
           icono="▥"
           onPress={() => setModalSalarios(true)}
           error={errorSalarios}
@@ -660,7 +662,12 @@ export default function PrestacionesScreen() {
         valores={devengado}
         titulo={TEXTOS_PRESTACIONES.salariosTitulo}
         ayuda={TEXTOS_PRESTACIONES.salariosAyuda}
+        cantidad={cantidadSalarios}
         onChangeValor={actualizarSalario}
+        onChangeCantidad={(cantidad) => {
+          setCantidadSalarios(cantidad);
+          setSalariosTocado(false);
+        }}
         onCerrar={cerrarModalSalarios}
         onListo={() => {
           setSalariosTocado(true);

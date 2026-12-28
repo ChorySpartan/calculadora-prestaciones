@@ -95,13 +95,13 @@ export const TEXTOS_PRESTACIONES = {
   totalDias: "Total de días a pagar",
   promedioVacaciones: "Promedio mensual del último año (opcional)",
   promedioVacacionesAyuda:
-    "Incluye comisiones y horas extras. Si lo dejas vacío usaremos el promedio de tus 6 salarios.",
+    "Incluye comisiones y horas extras. Si lo dejas vacío usaremos el promedio de tus salarios ingresados.",
   horasExtrasCantidad: "Cantidad de horas",
   calcular: "Calcular Prestaciones",
   errorFechaFin:
     "Ingresa una fecha de finalización igual o posterior a la de inicio.",
   errorSalarios:
-    "Ingresa los 6 salarios percibidos. Usa montos mayores que Q. 0.00.",
+    "Ingresa todos los salarios indicados. Usa montos mayores que Q. 0.00.",
   errorSalarioOrdinario: "Ingresa un salario ordinario mayor que Q. 0.00.",
   errorPromedio:
     "Ingresa un monto válido o deja vacío el promedio de vacaciones.",
